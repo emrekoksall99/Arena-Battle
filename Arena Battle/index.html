@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Battle</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚔️ ARENA BATTLE ⚔️</h1>
+        </header>
+        
+        <!-- Decorative Icons -->
+        <div class="decorative-icons">
+            <a href="https://orderstake.netlify.app" target="_blank" class="icon-container">
+                <img src="images/order.png" alt="Order" class="decorative-icon">
+            </a>
+            <a href="https://starsarena.com/" target="_blank" class="icon-container">
+                <img src="images/arena.png" alt="Arena" class="decorative-icon">
+            </a>
+        </div>
+
+        <!-- Setup Panel -->
+        <div id="setupPanel" class="setup-panel">
+            
+            <!-- Theme Selector -->
+            <div class="theme-selector">
+                <div class="theme-header">
+                    <span class="theme-label">🎨 ARENA</span>
+                </div>
+                <div class="theme-options">
+                    <button class="theme-btn active" data-theme="flowing">
+                        <span class="theme-name">Flowing Grid</span>
+                        <span class="theme-preview flowing-preview"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="pulsing">
+                        <span class="theme-name">Pulsing Neon</span>
+                        <span class="theme-preview pulsing-preview"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="meteor">
+                        <span class="theme-name">Meteor Rain</span>
+                        <span class="theme-preview meteor-preview"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="lava">
+                        <span class="theme-name">Lava Flow</span>
+                        <span class="theme-preview lava-preview"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="digital">
+                        <span class="theme-name">Digital Waves</span>
+                        <span class="theme-preview digital-preview"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="lightning">
+                        <span class="theme-name">Lightning Storm</span>
+                        <span class="theme-preview lightning-preview"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="aurora">
+                        <span class="theme-name">Aurora Mode</span>
+                        <span class="theme-preview aurora-preview"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="energy">
+                        <span class="theme-name">Energy Sparks</span>
+                        <span class="theme-preview energy-preview"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="fog">
+                        <span class="theme-name">Fog Effect</span>
+                        <span class="theme-preview fog-preview"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="input-methods">
+                <!-- Method 1: Individual Player Input -->
+                <div class="input-card">
+                    <div class="card-header">
+                        <div class="card-icon">👤</div>
+                        <div class="card-title">
+                            <h3>Quick Add</h3>
+                            <p>Add one gladiator at a time</p>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="playerNameInput" placeholder="Enter warrior name...">
+                        <button id="addPlayerBtn" class="btn btn-add">
+                            <span>Add</span>
+                            <i>➕</i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Method 2: Bulk Input -->
+                <div class="input-card">
+                    <div class="card-header">
+                        <div class="card-icon">📋</div>
+                        <div class="card-title">
+                            <h3>Bulk Import</h3>
+                            <p>Copy & paste multiple gladiators</p>
+                        </div>
+                    </div>
+                    <div class="textarea-group">
+                        <textarea id="playerTextareaInput" placeholder="Gladiator1&#10;Gladiator2&#10;Gladiator3&#10;Gladiator4&#10;..." rows="5"></textarea>
+                        <button id="addFromTextareaBtn" class="btn btn-import">
+                            <span>Import</span>
+                            <i>📥</i>
+                        </button>
+                    </div>
+                    <small class="helper-text">
+                        <span class="icon">💡</span>
+                        Enter one name per line
+                    </small>
+                </div>
+            </div>
+
+            <!-- Player List -->
+            <div class="warriors-section">
+                <div class="section-header">
+                    <h3>⚔️ FIGHT AND WIN ⚔️</h3>
+                    <div class="player-counter">
+                        <span id="playerCount">0</span>
+                        <span>Gladiators</span>
+                    </div>
+                </div>
+                <div id="playerList" class="warriors-grid"></div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="battle-controls">
+                <button id="startGameBtn" class="btn btn-battle" disabled>
+                    <span>⚔️ Start Epic Battle</span>
+                </button>
+                <button id="resetGameBtn" class="btn btn-reset">
+                    <span>🔄 Reset Arena</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <div id="gameContainer" class="game-container" style="display: none;">
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">Players Remaining:</span>
+                    <span id="playersRemaining" class="value">0</span>
+                </div>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <!-- Winner Modal -->
+        <div id="winnerModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2>🏆 CHAMPION! 🏆</h2>
+                <p>The ultimate warrior is:</p>
+                <div class="winner-name" id="winnerName"></div>
+                <div class="winner-controls">
+                    <button id="playAgainBtn" class="btn btn-battle">
+                        <span>⚔️ Battle Again</span>
+                    </button>
+                    <button id="mainMenuBtn" class="btn btn-reset">
+                        <span>🏠 Main Menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>by Coded emre ama airdropoğulları🔺</p>
+    </footer>
+</body>
+</html>
